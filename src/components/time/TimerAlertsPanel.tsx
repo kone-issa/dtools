@@ -27,7 +27,7 @@ export function TimerAlertsPanel() {
   }[notificationStatus];
 
   return (
-    <Panel title="Alerts" description="Shared by all timers. Played once when a timer ends.">
+    <Panel title="Alerts" description="Shared by all timers. Played when a timer ends.">
       <div className="space-y-4">
         <Switch label="Play a sound" checked={alerts.sound && audio} disabled={!audio} onChange={(sound) => updateAlerts({ sound })} />
 
@@ -80,6 +80,10 @@ export function TimerAlertsPanel() {
               onChange={(event) => updateAlerts({ volume: Number(event.target.value) })}
               className="h-5 w-full cursor-pointer accent-primary-500"
             />
+          </div>
+          <div className="space-y-1.5">
+            <Switch label="Repeat until stopped" checked={alerts.loop} disabled={!audio || !alerts.sound} onChange={(loop) => updateAlerts({ loop })} />
+            <p className="text-xs text-zinc-500">Keeps ringing until you press Stop alarm (3 minutes at most).</p>
           </div>
         </div>
 

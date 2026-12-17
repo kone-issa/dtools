@@ -1,78 +1,102 @@
 # Dtools
 
-**Everyday tools for developers.** A fast, frontend-only collection of developer utilities. Everything runs locally in the browser; no input is ever sent to a server.
+**Everyday tools for developers.** Fifteen fast, focused utilities that run entirely in your browser. Nothing you type is ever sent to a server.
+
+**Live:** [dtools.koneissa.com](https://dtools.koneissa.com) · **License:** [MIT](LICENSE) · **Contributing:** [CONTRIBUTING.md](CONTRIBUTING.md)
+
+![Dtools dashboard](docs/screenshots/dashboard.png)
+
+## Why Dtools
+
+Developers paste JSON, tokens and hashes into random websites every day. Dtools gives you the same everyday tools in one clean, keyboard-friendly place, with no account, no tracking and no backend. It is free, open source and easy to fork for your own needs.
 
 ## Tools
 
 | Tool | What it does |
 | --- | --- |
-| JSON Formatter | Format (2/4 spaces or tab), minify and validate JSON, with line/column errors and a caret snippet |
-| UUID Generator | Bulk v4 UUIDs (1–1,000) via `crypto.randomUUID()` with a `getRandomValues` fallback |
-| Base64 Encoder / Decoder | UTF-8 safe encode/decode, URL-safe variant, descriptive errors |
-| Color Converter | Picker, HEX, RGB and HSL kept in sync, live preview, WCAG contrast |
-| Hash Generator | SHA-256/384/512 via Web Crypto, hex or Base64 output, hash verification |
-| Timestamp Converter | Unix seconds/ms ↔ dates in UTC and local time, with auto-detection of the unit |
-| JWT Decoder | Decodes header and payload, reads `exp`/`iat`/`nbf` as dates and shows expiry. Does **not** verify signatures; tokens are never stored |
-| URL Encoder / Decoder | Component or full-URL encoding, `+` for spaces, precise errors for bad escapes, query parameter table |
-| Regex Tester | JavaScript regex with `g i m s u` flags, highlighted matches, groups and positions; runs in a Web Worker with a 1.5 s timeout |
-| JSON Diff | Structural comparison of nested objects and arrays (arrays by position); copy or export the report |
-| Markdown Preview | GitHub-flavored Markdown with live, sanitized preview; copy or download `.md` / `.html` |
-| Cron Expression Generator | Build or parse standard 5-field (Vixie) cron expressions, plain-English explanation and next run times |
+| JSON Formatter | Format, minify and validate JSON, with line/column errors |
+| UUID Generator | Bulk v4 UUIDs (1–1,000) from the browser's secure random generator |
+| Base64 Encoder / Decoder | UTF-8 safe, with a URL-safe variant |
+| Color Converter | HEX, RGB and HSL kept in sync, with a live preview and WCAG contrast |
+| Hash Generator | SHA-256/384/512 via Web Crypto, hex or Base64, with hash verification |
+| Timestamp Converter | Unix seconds/ms ↔ dates in UTC and local time |
+| JWT Decoder | Reads header, payload and expiry. Does **not** verify signatures |
+| URL Encoder / Decoder | Component or full-URL encoding, with a query parameter table |
+| Regex Tester | JavaScript regex with highlighted matches and groups, run in a Web Worker |
+| JSON Diff | Structural comparison of two JSON documents |
+| Markdown Preview | GitHub-flavored Markdown with a live, sanitized preview |
+| Cron Expression Generator | Build or explain 5-field cron expressions, with next run times |
+| Countdown Timer | Presets or custom duration, sound and notification at zero |
+| Stopwatch | Millisecond precision with laps |
+| Focus Timer | Pomodoro sessions with breaks and a daily focus count |
 
-### Time Tools
+Also included: a command palette (`Ctrl/⌘ K` or `/`), keyboard shortcuts (`?` lists them), favorites and recent tools, light/dark/system themes, TXT/JSON export, and a responsive layout. Timers keep exact time in background tabs and survive a reload.
 
-| Tool | What it does |
+| | |
 | --- | --- |
-| Countdown Timer | Presets (1–60 min) or custom h/m/s, circular progress, pause/resume, "+1 min", sound and notification at zero |
-| Stopwatch | Millisecond display, pause/resume, laps with lap time, total, latest/fastest/slowest |
-| Focus Timer | Pomodoro: 25/5/15 min with a long break after 4 sessions by default, all adjustable, optional auto start, daily focus count |
+| ![JSON Formatter](docs/screenshots/json-formatter.png) | ![Focus Timer in dark mode](docs/screenshots/focus-timer-dark.png) |
 
-Timers are kept by an app-level service (`src/context/TimersContext.tsx`). They keep running while you use other tools, show in the header and the tab title, and survive a reload. Times are computed from absolute timestamps, never by counting ticks. Deadlines and a 1-second tick run in a Web Worker (`src/lib/alarm.worker.ts`) because browsers throttle timers on a hidden tab's main thread. Sounds are synthesized with Web Audio, so there are no audio files. Notifications are only requested when you turn them on.
+## Tech stack
 
-Also included:
+React 19 · TypeScript · Vite · Tailwind CSS 4 · Lucide icons. [marked](https://marked.js.org/) and [DOMPurify](https://github.com/cure53/DOMPurify) are used only by Markdown Preview and load only when it opens. Fonts (Inter, JetBrains Mono) are bundled, so the app makes no third-party requests.
 
-- Command palette (`Ctrl/⌘ K` or `/`) for tools, pages and actions; `?` lists every keyboard shortcut.
-- Favorites and recently used tools.
-- Light and dark themes, plus a System option.
-- TXT/JSON export where it is useful.
-- Persistent preferences, toasts, and a responsive layout with a mobile drawer.
-- Timer shortcuts on the Time Tools pages: `Space` start/pause, `R` reset, `L` lap, `S` skip, `F` fullscreen.
+## Getting started
 
-`Ctrl/⌘ F` is deliberately left to the browser's find.
-
-## Dependencies
-
-Besides React, Tailwind and Lucide, the only runtime dependencies are [marked](https://marked.js.org/) (Markdown parsing) and [DOMPurify](https://github.com/cure53/DOMPurify) (HTML sanitizing). Both are used only by Markdown Preview and load only when that tool is opened.
-
-## Development
+Requires Node.js 20.19+ or 22.12+.
 
 ```bash
+git clone https://github.com/kone-issa/dtools.git
+cd dtools
 npm install
-npm run dev        # start the dev server at http://localhost:5173
-npm run typecheck  # TypeScript check
-npm run build      # type check + production build to dist/
-npm run preview    # serve the production build
+npm run dev        # http://localhost:5173
 ```
 
-The app uses hash routing (`#/tools/json-formatter`), so `dist/` can be deployed to any static host.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the dev server |
+| `npm run typecheck` | Type check with TypeScript |
+| `npm run build` | Type check, then build to `dist/` |
+| `npm run preview` | Serve the production build |
 
-## Structure
+The app uses hash routing (`#/tools/json-formatter`), so `dist/` can be deployed to any static host with no server configuration.
+
+## Project structure
 
 ```
 src/
-  components/  layout/ navigation/ common/ tools/   reusable UI
-  pages/       Dashboard, AllTools, Favorites, Recent, Settings, Tool, NotFound
-  tools/       one folder per tool: pure logic (*.ts) + UI component (*.tsx)
-  context/     app state (favorites, recent, preferences) and toasts
-  hooks/ lib/ types/ data/
+  tools/              one folder per tool: pure logic (*.ts) + UI component (*.tsx)
+  tools/registry.ts   lazy-loaded tool components
+  data/tools.ts       tool metadata (name, category, icon, keywords)
+  components/         common/ (Button, Panel, Field, CopyButton…), layout/, navigation/, command/, tools/, time/
+  pages/              Dashboard, All Tools, Favorites, Recent, Settings, Tool page
+  context/            app state, toasts, timers
+  hooks/ lib/         shared hooks and helpers (storage, clipboard, download, format…)
+  types/              shared TypeScript types
 ```
 
-Data is stored in `localStorage`:
+Everything is stored in `localStorage` under `dtools:*` keys. Only tool ids are kept in history, never what you type.
 
-- `dtools:favorites` and `dtools:recent`.
-- `dtools:preferences`, which includes `theme`: `light`, `dark` or `system`; light by default.
-- `dtools:timers`: timer timestamps, laps and session counts.
-- `dtools:timer-settings`: sound, notification and focus durations.
-- `dtools:timer-alert`: the last announced completion, so only one open tab rings.
+## Adding a tool
 
-Only tool ids are recorded in history, never what you type. Corrupted or older values are sanitized and migrated on load.
+1. Add the id to `ToolId` in `src/types/index.ts`.
+2. Create `src/tools/<tool-id>/` with the logic in a plain `.ts` file and the UI in a `.tsx` component (default export).
+3. Describe the tool in `src/data/tools.ts`.
+4. Register the component in `src/tools/registry.ts`.
+
+It then shows up automatically in the sidebar, dashboard, search and command palette. See [CONTRIBUTING.md](CONTRIBUTING.md#adding-a-new-tool) for details.
+
+## Bugs and ideas
+
+- **Bug:** open an issue with the *Bug report* template.
+- **Idea or new tool:** open an issue with the *Feature request* template.
+- **Security issue:** please don't open a public issue, see [SECURITY.md](SECURITY.md).
+
+## Contributing
+
+Contributions are welcome, from typo fixes to brand-new tools. Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Every pull request is reviewed before it is merged into `main`.
+
+## License
+
+Dtools is released under the [MIT License](LICENSE). You may use, copy, modify, distribute and sell the software or your own version of it, privately or commercially. The only condition is to keep the copyright notice and the license text in copies or substantial portions of the software. It is provided "as is", without warranty.
+
+© 2026 Kone Issa

@@ -10,7 +10,7 @@ import {
   type NotificationStatus,
 } from '@/lib/notifications';
 import { hrefs } from '@/lib/routes';
-import { isSoundId, playSound, primeAudio, type SoundId } from '@/lib/sound';
+import { isSoundId, playSound, primeAudio, startAlarmLoop, stopAlarmLoop, type SoundId } from '@/lib/sound';
 import { readStorage, STORAGE_KEYS, storageKey } from '@/lib/storage';
 import { formatCountdown, formatDurationWords, formatStopwatch } from '@/lib/timer-format';
 import { setTitlePrefix } from '@/lib/title';
@@ -71,7 +71,16 @@ export interface TimerAlertSettings {
   soundId: SoundId;
   /** 0–100. */
   volume: number;
+  /** Ring again and again until stopped (off by default). */
+  loop: boolean;
   notifications: boolean;
+}
+
+/** A finished timer whose alarm is ringing in a loop. */
+export interface RingingAlarm {
+  toolId: ToolId;
+  title: string;
+  body: string;
 }
 
 export interface TimerSettings {
@@ -85,7 +94,7 @@ interface TimersState {
   focus: FocusState;
 }
 
-export const DEFAULT_ALERTS: TimerAlertSettings = { sound: true, soundId: 'chime', volume: 80, notifications: false };
+export const DEFAULT_ALERTS: TimerAlertSettings = { sound: true, soundId: 'chime', volume: 80, loop: false, notifications: false };
 
 function sanitizeSettings(raw: unknown): TimerSettings {
   const source = typeof raw === 'object' && raw !== null ? (raw as Record<string, unknown>) : {};
@@ -96,6 +105,7 @@ function sanitizeSettings(raw: unknown): TimerSettings {
       sound: typeof alerts.sound === 'boolean' ? alerts.sound : DEFAULT_ALERTS.sound,
       soundId: isSoundId(alerts.soundId) ? alerts.soundId : DEFAULT_ALERTS.soundId,
       volume,
+      loop: typeof alerts.loop === 'boolean' ? alerts.loop : DEFAULT_ALERTS.loop,
       notifications: typeof alerts.notifications === 'boolean' ? alerts.notifications : DEFAULT_ALERTS.notifications,
     },
     focus: sanitizeFocusSettings(source.focus),
@@ -174,6 +184,9 @@ interface TimersContextValue {
   /** Turns notifications on, asking for permission first if needed. */
   enableNotifications: () => Promise<NotificationStatus>;
   resetAllTimers: () => void;
+  /** The alarm currently ringing in a loop, if any. */
+  ringing: RingingAlarm | null;
+  stopAlarm: () => void;
 }
 
 const TimersContext = createContext<TimersContextValue | null>(null);
@@ -183,6 +196,7 @@ export function TimersProvider({ children }: { children: ReactNode }) {
   const [state, setState] = usePersistentState(STORAGE_KEYS.timers, sanitizeTimers);
   const [settings, setSettings] = usePersistentState(STORAGE_KEYS.timerSettings, sanitizeSettings);
   const [notifStatus, setNotifStatus] = useState<NotificationStatus>(readNotificationStatus);
+  const [ringing, setRinging] = useState<RingingAlarm | null>(null);
 
   // Refs give event handlers (alarms, visibility, ticks) the latest values without re-subscribing.
   const stateRef = useRef(state);
@@ -220,13 +234,21 @@ export function TimersProvider({ children }: { children: ReactNode }) {
     }
     if (!claimAlert(key)) return;
     const { alerts } = settingsRef.current;
-    if (alerts.sound) void playSound(alerts.soundId, alerts.volume);
+    const looping = alerts.sound && alerts.loop;
+    if (looping) {
+      setRinging({ toolId, title, body });
+      startAlarmLoop(alerts.soundId, alerts.volume, () => setRinging(null));
+    } else if (alerts.sound) {
+      void playSound(alerts.soundId, alerts.volume);
+    }
     if (alerts.notifications) {
       showNotification(title, body, `dtools-${toolId}`, () => {
+        stopAlarmLoop();
         window.location.hash = hrefs.tool(toolId);
       });
     }
-    if (!onToolPage) toastRef.current(`${title} - ${body}`, 'info');
+    // The alarm banner already says it when the sound loops.
+    if (!onToolPage && !looping) toastRef.current(`${title} - ${body}`, 'info');
   }, []);
 
   /** Completes every timer whose end time has passed. Safe to call at any time. */
@@ -339,6 +361,8 @@ export function TimersProvider({ children }: { children: ReactNode }) {
 
   const update = useCallback(
     (fn: (current: TimersState, now: number) => TimersState) => {
+      // Any timer action (start, reset, skip…) also silences a ringing alarm.
+      stopAlarmLoop();
       settle();
       commit(fn(stateRef.current, Date.now()));
     },
@@ -387,6 +411,7 @@ export function TimersProvider({ children }: { children: ReactNode }) {
 
   const updateAlerts = useCallback(
     (patch: Partial<TimerAlertSettings>) => {
+      if (patch.loop === false || patch.sound === false) stopAlarmLoop();
       const next = sanitizeSettings({ ...settingsRef.current, alerts: { ...settingsRef.current.alerts, ...patch } });
       settingsRef.current = next;
       setSettings(next);
@@ -417,7 +442,13 @@ export function TimersProvider({ children }: { children: ReactNode }) {
     return status;
   }, [updateAlerts]);
 
+  const stopAlarm = useCallback(() => stopAlarmLoop(), []);
+
+  // Never leave an alarm ringing once the app is gone.
+  useEffect(() => () => stopAlarmLoop(), []);
+
   const resetAllTimers = useCallback(() => {
+    stopAlarmLoop();
     commit({ countdown: DEFAULT_COUNTDOWN, stopwatch: DEFAULT_STOPWATCH, focus: createFocusState(settingsRef.current.focus) });
   }, [commit]);
 
@@ -436,8 +467,10 @@ export function TimersProvider({ children }: { children: ReactNode }) {
       notificationStatus: notifStatus,
       enableNotifications,
       resetAllTimers,
+      ringing,
+      stopAlarm,
     }),
-    [state, settings, countdownActions, stopwatchActions, focusActions, updateAlerts, updateFocusSettings, previewSound, notifStatus, enableNotifications, resetAllTimers],
+    [state, settings, countdownActions, stopwatchActions, focusActions, updateAlerts, updateFocusSettings, previewSound, notifStatus, enableNotifications, resetAllTimers, ringing, stopAlarm],
   );
 
   return <TimersContext.Provider value={value}>{children}</TimersContext.Provider>;

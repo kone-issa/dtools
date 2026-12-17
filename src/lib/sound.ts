@@ -255,3 +255,52 @@ export async function playSound(id: SoundId, volume: number): Promise<boolean> {
   }, end * 1000);
   return true;
 }
+
+/** Length of a sound in seconds. */
+function soundLength(id: SoundId): number {
+  return Math.max(...PATTERNS[id].map((voice) => voice.at + voice.length));
+}
+
+/** Longest time an alarm keeps ringing if nobody stops it. */
+export const ALARM_LOOP_LIMIT_MS = 3 * 60 * 1000;
+
+let stopLoop: (() => void) | null = null;
+
+/**
+ * Plays a sound again and again (with a short pause) until `stopAlarmLoop()` is
+ * called or the limit is reached; `onEnd` is called when it stops for any
+ * reason. Starting a new loop stops the previous one.
+ */
+export function startAlarmLoop(id: SoundId, volume: number, onEnd: () => void): void {
+  stopLoop?.();
+  const endsAt = Date.now() + ALARM_LOOP_LIMIT_MS;
+  let timer: number | null = null;
+  let active = true;
+
+  const stop = () => {
+    if (!active) return;
+    active = false;
+    if (timer !== null) window.clearTimeout(timer);
+    playing?.stop();
+    if (stopLoop === stop) stopLoop = null;
+    onEnd();
+  };
+  stopLoop = stop;
+
+  const ring = async () => {
+    if (!active) return;
+    if (Date.now() >= endsAt) return stop();
+    // Audible tabs are not throttled by browsers, so this timer stays on time in the background.
+    if (!(await playSound(id, volume))) return stop();
+    if (active) timer = window.setTimeout(() => void ring(), (soundLength(id) + 0.7) * 1000);
+  };
+  void ring();
+}
+
+export function stopAlarmLoop(): void {
+  stopLoop?.();
+}
+
+export function isAlarmLooping(): boolean {
+  return stopLoop !== null;
+}

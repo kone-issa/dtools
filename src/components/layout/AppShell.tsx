@@ -2,6 +2,7 @@ import { useCallback, useState, type ReactNode } from 'react';
 import type { Route } from '@/types';
 import { CommandPalette } from '@/components/command/CommandPalette';
 import { ShortcutsDialog } from '@/components/command/ShortcutsDialog';
+import { AlarmBanner } from '@/components/time/AlarmBanner';
 import { Header } from './Header';
 import { MobileDrawer } from './MobileDrawer';
 import { SidebarContent } from './Sidebar';
@@ -27,6 +28,7 @@ export function AppShell({ route, children }: { route: Route; children: ReactNod
 
       <CommandPalette />
       <ShortcutsDialog />
+      <AlarmBanner />
     </div>
   );
 }

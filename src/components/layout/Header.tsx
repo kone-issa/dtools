@@ -37,6 +37,17 @@ export function Header({ route, onOpenMenu }: HeaderProps) {
           <h1 className="truncate text-[15px] font-semibold tracking-tight text-zinc-900">{title}</h1>
         </div>
 
+        <span
+          className="hidden h-8 shrink-0 items-center gap-2 rounded-md bg-emerald-50 px-3 text-[13px] text-emerald-700 lg:inline-flex"
+          title="Everything runs locally in your browser. Nothing is uploaded."
+        >
+          <span className="size-2 shrink-0 rounded-full bg-emerald-500" aria-hidden="true" />
+          <span>
+            <span className="font-semibold">100% local</span>
+            <span className="hidden 2xl:inline"> · nothing is uploaded</span>
+          </span>
+        </span>
+
         <div className="order-last w-full md:order-none md:w-72 lg:w-80">
           <SearchBox />
         </div>

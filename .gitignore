@@ -1,4 +1,12 @@
 node_modules
 dist
 *.local
+*.log
+.env
+.env.*
+!.env.example
+.vercel
 .DS_Store
+
+# Internal briefs
+prompt*.md

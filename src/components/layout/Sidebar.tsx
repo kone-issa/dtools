@@ -56,11 +56,8 @@ export function SidebarContent({ route, onNavigate }: SidebarContentProps) {
         ))}
       </nav>
 
-      <div className="shrink-0 space-y-3 px-3 py-3">
+      <div className="shrink-0 px-3 py-3">
         <NavItem href={hrefs.settings} label="Settings" icon={Settings} active={route.name === 'settings'} onNavigate={onNavigate} />
-        <p className="px-2.5 pb-1 text-xs leading-relaxed text-zinc-400">
-          Everything runs locally in your browser. Nothing is uploaded.
-        </p>
       </div>
     </div>
   );
