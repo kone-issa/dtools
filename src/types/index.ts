@@ -12,9 +12,12 @@ export type ToolId =
   | 'regex-tester'
   | 'json-diff'
   | 'markdown-preview'
-  | 'cron-generator';
+  | 'cron-generator'
+  | 'countdown-timer'
+  | 'stopwatch'
+  | 'focus-timer';
 
-export type ToolCategory = 'Formatters' | 'Generators' | 'Encoders' | 'Converters' | 'Security' | 'Text';
+export type ToolCategory = 'Formatters' | 'Generators' | 'Encoders' | 'Converters' | 'Security' | 'Text' | 'Time Tools';
 
 export interface ToolDefinition {
   id: ToolId;

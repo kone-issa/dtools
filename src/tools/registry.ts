@@ -15,4 +15,7 @@ export const TOOL_COMPONENTS: Record<ToolId, LazyExoticComponent<ComponentType>>
   'json-diff': lazy(() => import('./json-diff/JsonDiff')),
   'markdown-preview': lazy(() => import('./markdown-preview/MarkdownPreview')),
   'cron-generator': lazy(() => import('./cron-generator/CronGenerator')),
+  'countdown-timer': lazy(() => import('./countdown-timer/CountdownTimer')),
+  stopwatch: lazy(() => import('./stopwatch/StopwatchTool')),
+  'focus-timer': lazy(() => import('./focus-timer/FocusTimer')),
 };

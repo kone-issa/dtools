@@ -19,6 +19,16 @@
 | Markdown Preview | GitHub-flavored Markdown with live, sanitized preview; copy or download `.md` / `.html` |
 | Cron Expression Generator | Build or parse standard 5-field (Vixie) cron expressions, plain-English explanation and next run times |
 
+### Time Tools
+
+| Tool | What it does |
+| --- | --- |
+| Countdown Timer | Presets (1–60 min) or custom h/m/s, circular progress, pause/resume, "+1 min", sound and notification at zero |
+| Stopwatch | Millisecond display, pause/resume, laps with lap time, total, latest/fastest/slowest |
+| Focus Timer | Pomodoro: 25/5/15 min with a long break after 4 sessions by default, all adjustable, optional auto start, daily focus count |
+
+Timers are kept by an app-level service (`src/context/TimersContext.tsx`). They keep running while you use other tools, show in the header and the tab title, and survive a reload. Times are computed from absolute timestamps, never by counting ticks. Deadlines and a 1-second tick run in a Web Worker (`src/lib/alarm.worker.ts`) because browsers throttle timers on a hidden tab's main thread. Sounds are synthesized with Web Audio, so there are no audio files. Notifications are only requested when you turn them on.
+
 Also included:
 
 - Command palette (`Ctrl/⌘ K` or `/`) for tools, pages and actions; `?` lists every keyboard shortcut.
@@ -26,6 +36,7 @@ Also included:
 - Light and dark themes, plus a System option.
 - TXT/JSON export where it is useful.
 - Persistent preferences, toasts, and a responsive layout with a mobile drawer.
+- Timer shortcuts on the Time Tools pages: `Space` start/pause, `R` reset, `L` lap, `S` skip, `F` fullscreen.
 
 `Ctrl/⌘ F` is deliberately left to the browser's find.
 
@@ -56,4 +67,12 @@ src/
   hooks/ lib/ types/ data/
 ```
 
-Data is stored in `localStorage` under `dtools:favorites`, `dtools:recent` and `dtools:preferences` (which includes `theme`: `light`, `dark` or `system`; light by default). Only tool ids are recorded in history, never what you type. Corrupted or older values are sanitized and migrated on load.
+Data is stored in `localStorage`:
+
+- `dtools:favorites` and `dtools:recent`.
+- `dtools:preferences`, which includes `theme`: `light`, `dark` or `system`; light by default.
+- `dtools:timers`: timer timestamps, laps and session counts.
+- `dtools:timer-settings`: sound, notification and focus durations.
+- `dtools:timer-alert`: the last announced completion, so only one open tab rings.
+
+Only tool ids are recorded in history, never what you type. Corrupted or older values are sanitized and migrated on load.

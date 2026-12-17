@@ -39,13 +39,14 @@ interface NumberFieldProps {
   onChange: (value: number) => void;
   suffix?: string;
   className?: string;
+  disabled?: boolean;
 }
 
 /**
  * Integer input that tolerates transient invalid text while typing (e.g. an
  * empty field) and only commits valid, clamped values.
  */
-export function NumberField({ id, label, value, min, max, onChange, suffix, className }: NumberFieldProps) {
+export function NumberField({ id, label, value, min, max, onChange, suffix, className, disabled }: NumberFieldProps) {
   const [draft, setDraft] = useState(String(value));
   const focused = useRef(false);
 
@@ -68,6 +69,7 @@ export function NumberField({ id, label, value, min, max, onChange, suffix, clas
           max={max}
           step={1}
           value={draft}
+          disabled={disabled}
           invalid={invalid}
           className={cn('font-mono tabular-nums', suffix && 'pr-8')}
           onFocus={() => {

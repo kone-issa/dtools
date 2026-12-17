@@ -4,6 +4,9 @@ export const STORAGE_KEYS = {
   favorites: 'favorites',
   recent: 'recent',
   preferences: 'preferences',
+  timers: 'timers',
+  timerSettings: 'timer-settings',
+  timerAlert: 'timer-alert',
 } as const;
 
 export function storageKey(key: string): string {

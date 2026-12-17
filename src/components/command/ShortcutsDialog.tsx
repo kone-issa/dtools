@@ -6,7 +6,7 @@ import { Button } from '@/components/common/Button';
 import { Dialog } from '@/components/common/Dialog';
 import { Kbd } from '@/components/common/Kbd';
 
-const SCOPES: ShortcutInfo['scope'][] = ['Global', 'Command palette', 'Tools'];
+const SCOPES: ShortcutInfo['scope'][] = ['Global', 'Command palette', 'Tools', 'Time tools'];
 
 /** Lists every keyboard shortcut. Opens with "?" (when not typing) or from the palette and Settings. */
 export function ShortcutsDialog() {

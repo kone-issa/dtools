@@ -1,9 +1,11 @@
 import { useEffect } from 'react';
 import { AppStateProvider, useAppState } from '@/context/AppStateContext';
+import { TimersProvider } from '@/context/TimersContext';
 import { ToastProvider } from '@/context/ToastContext';
 import { useHashRoute } from '@/hooks/useHashRoute';
 import { routeTitle } from '@/lib/routes';
 import { applyTheme, watchSystemTheme } from '@/lib/theme';
+import { setPageTitle } from '@/lib/title';
 import type { Route } from '@/types';
 import { ErrorBoundary } from '@/components/common/ErrorBoundary';
 import { AppShell } from '@/components/layout/AppShell';
@@ -51,19 +53,21 @@ export default function App() {
   const routeKey = route.name === 'tool' ? `tool:${route.id}` : route.name;
 
   useEffect(() => {
-    document.title = route.name === 'dashboard' ? 'Dtools · Everyday tools for developers' : `${routeTitle(route)} · Dtools`;
+    setPageTitle(route.name === 'dashboard' ? 'Dtools · Everyday tools for developers' : `${routeTitle(route)} · Dtools`);
     window.scrollTo(0, 0);
   }, [routeKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <ToastProvider>
       <AppStateProvider>
-        <ThemeSync />
-        <AppShell route={route}>
-          <ErrorBoundary key={routeKey}>
-            <Page route={route} />
-          </ErrorBoundary>
-        </AppShell>
+        <TimersProvider>
+          <ThemeSync />
+          <AppShell route={route}>
+            <ErrorBoundary key={routeKey}>
+              <Page route={route} />
+            </ErrorBoundary>
+          </AppShell>
+        </TimersProvider>
       </AppStateProvider>
     </ToastProvider>
   );

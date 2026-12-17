@@ -1,5 +1,6 @@
 import { useId, type ReactNode } from 'react';
 import { MAX_UUID_QUANTITY, useAppState } from '@/context/AppStateContext';
+import { useTimers } from '@/context/TimersContext';
 import { useToast } from '@/context/ToastContext';
 import { pluralize } from '@/lib/format';
 import { Keyboard, Monitor, Moon, Sun } from 'lucide-react';
@@ -37,6 +38,7 @@ function SwitchRow({ label, description, checked, onChange }: { label: string; d
 export function SettingsPage() {
   const { preferences, updatePreferences, resetPreferences, favorites, clearFavorites, recent, clearRecent } = useAppState();
   const { toast } = useToast();
+  const { resetAllTimers } = useTimers();
 
   return (
     <div className="max-w-3xl space-y-6">
@@ -156,6 +158,20 @@ export function SettingsPage() {
             }}
           >
             Remove favorites
+          </ConfirmButton>
+        </SettingRow>
+        <SettingRow
+          label="Timers"
+          description="Stop every timer and clear stopwatch laps and focus session counts. Sound, notification and focus settings are kept."
+        >
+          <ConfirmButton
+            size="sm"
+            onConfirm={() => {
+              resetAllTimers();
+              toast('All timers reset', 'info');
+            }}
+          >
+            Reset timers
           </ConfirmButton>
         </SettingRow>
         <SettingRow label="Preferences" description="Restore every setting on this page to its default value.">

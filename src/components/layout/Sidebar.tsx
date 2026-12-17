@@ -1,6 +1,12 @@
 import { History, House, LayoutGrid, Settings, Star } from 'lucide-react';
 import { useAppState } from '@/context/AppStateContext';
 import { TOOLS } from '@/data/tools';
+
+/** Time Tools get their own sidebar section; every other tool is listed under "Tools". */
+const TOOL_SECTIONS = [
+  { title: 'Tools', tools: TOOLS.filter((tool) => tool.category !== 'Time Tools') },
+  { title: 'Time Tools', tools: TOOLS.filter((tool) => tool.category === 'Time Tools') },
+];
 import { hrefs } from '@/lib/routes';
 import type { Route } from '@/types';
 import { Logo } from '@/components/navigation/Logo';
@@ -29,8 +35,9 @@ export function SidebarContent({ route, onNavigate }: SidebarContentProps) {
           <NavItem href={hrefs.recent} label="Recently Used" icon={History} active={route.name === 'recent'} count={recent.length} onNavigate={onNavigate} />
         </NavSection>
 
-        <NavSection title="Tools">
-          {TOOLS.map((tool) => (
+        {TOOL_SECTIONS.map((section) => (
+        <NavSection key={section.title} title={section.title}>
+          {section.tools.map((tool) => (
             <NavItem
               key={tool.id}
               href={hrefs.tool(tool.id)}
@@ -46,6 +53,7 @@ export function SidebarContent({ route, onNavigate }: SidebarContentProps) {
             />
           ))}
         </NavSection>
+        ))}
       </nav>
 
       <div className="shrink-0 space-y-3 px-3 py-3">

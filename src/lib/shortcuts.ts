@@ -4,7 +4,7 @@ export interface ShortcutInfo {
   keys: string[];
   description: string;
   /** Where the shortcut applies. */
-  scope: 'Global' | 'Command palette' | 'Tools';
+  scope: 'Global' | 'Command palette' | 'Tools' | 'Time tools';
 }
 
 /**
@@ -19,4 +19,9 @@ export const SHORTCUTS: ShortcutInfo[] = [
   { keys: ['↑', '↓'], description: 'Move through results', scope: 'Command palette' },
   { keys: ['↵'], description: 'Open the selected result', scope: 'Command palette' },
   { keys: [modKeyLabel, '↵'], description: 'Format JSON (JSON Formatter) · Generate (UUID Generator)', scope: 'Tools' },
+  { keys: ['Space'], description: 'Start, pause or resume the timer', scope: 'Time tools' },
+  { keys: ['R'], description: 'Reset the timer', scope: 'Time tools' },
+  { keys: ['L'], description: 'Record a lap (Stopwatch)', scope: 'Time tools' },
+  { keys: ['S'], description: 'Skip to the next session (Focus Timer)', scope: 'Time tools' },
+  { keys: ['F'], description: 'Toggle fullscreen', scope: 'Time tools' },
 ];

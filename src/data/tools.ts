@@ -1,4 +1,4 @@
-import { Binary, Braces, CalendarClock, Clock, Diff, FileText, Fingerprint, Hash, KeyRound, Link, Palette, Regex } from 'lucide-react';
+import { Binary, Braces, CalendarClock, Clock, Diff, FileText, Fingerprint, Hash, Hourglass, KeyRound, Link, Palette, Regex, Target, Timer } from 'lucide-react';
 import type { ToolCategory, ToolDefinition, ToolId } from '@/types';
 
 export const TOOLS: ToolDefinition[] = [
@@ -158,11 +158,50 @@ export const TOOLS: ToolDefinition[] = [
     command: 'cron.build',
     highlights: ['Generator', 'Parser', 'Next runs'],
   },
+  {
+    id: 'countdown-timer',
+    name: 'Countdown Timer',
+    description: 'Count down from a preset or custom duration, with a sound and notification at zero.',
+    longDescription:
+      'Pick a preset or enter hours, minutes and seconds, then start. It stays exact in a background tab and keeps running while you use other tools.',
+    category: 'Time Tools',
+    icon: Hourglass,
+    keywords: ['countdown', 'timer', 'alarm', 'minutes', 'kitchen', 'time', 'clock', 'reminder', 'beep'],
+    featured: false,
+    command: 'time.countdown',
+    highlights: ['Presets', 'Sound', 'Fullscreen'],
+  },
+  {
+    id: 'stopwatch',
+    name: 'Stopwatch',
+    description: 'Measure elapsed time to the millisecond and record laps.',
+    longDescription:
+      'Start, pause and resume a precise stopwatch and record laps with their own and cumulative times. It keeps counting while you use other tools.',
+    category: 'Time Tools',
+    icon: Timer,
+    keywords: ['stopwatch', 'chronometer', 'lap', 'split', 'elapsed', 'time', 'measure', 'chrono'],
+    featured: false,
+    command: 'time.stopwatch',
+    highlights: ['Laps', 'Milliseconds', 'Fullscreen'],
+  },
+  {
+    id: 'focus-timer',
+    name: 'Focus Timer',
+    description: 'Pomodoro sessions with short and long breaks and a daily focus count.',
+    longDescription:
+      'Alternate focus sessions and breaks (25 / 5 / 15 minutes by default, long break after 4 sessions). Adjust the lengths, let sessions start automatically and track today’s focus time.',
+    category: 'Time Tools',
+    icon: Target,
+    keywords: ['pomodoro', 'focus', 'timer', 'break', 'productivity', 'work', 'study', 'session', 'concentration'],
+    featured: false,
+    command: 'time.focus',
+    highlights: ['Pomodoro', 'Auto start', 'Daily count'],
+  },
 ];
 
 export const TOOL_MAP = Object.fromEntries(TOOLS.map((tool) => [tool.id, tool])) as Record<ToolId, ToolDefinition>;
 
-export const TOOL_CATEGORIES: ToolCategory[] = ['Formatters', 'Generators', 'Encoders', 'Converters', 'Security', 'Text'];
+export const TOOL_CATEGORIES: ToolCategory[] = ['Formatters', 'Generators', 'Encoders', 'Converters', 'Security', 'Text', 'Time Tools'];
 
 export const FEATURED_TOOLS = TOOLS.filter((tool) => tool.featured);
 

@@ -3,6 +3,7 @@ import { hrefs, routeTitle } from '@/lib/routes';
 import type { Route } from '@/types';
 import { SearchBox } from '@/components/navigation/SearchBox';
 import { ThemeToggle } from '@/components/navigation/ThemeToggle';
+import { ActiveTimers } from '@/components/time/ActiveTimers';
 
 interface HeaderProps {
   route: Route;
@@ -39,6 +40,7 @@ export function Header({ route, onOpenMenu }: HeaderProps) {
         <div className="order-last w-full md:order-none md:w-72 lg:w-80">
           <SearchBox />
         </div>
+        <ActiveTimers route={route} />
         <ThemeToggle />
       </div>
     </header>
