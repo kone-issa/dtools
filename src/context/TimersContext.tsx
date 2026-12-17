@@ -85,7 +85,7 @@ interface TimersState {
   focus: FocusState;
 }
 
-export const DEFAULT_ALERTS: TimerAlertSettings = { sound: true, soundId: 'chime', volume: 70, notifications: false };
+export const DEFAULT_ALERTS: TimerAlertSettings = { sound: true, soundId: 'chime', volume: 80, notifications: false };
 
 function sanitizeSettings(raw: unknown): TimerSettings {
   const source = typeof raw === 'object' && raw !== null ? (raw as Record<string, unknown>) : {};
