@@ -34,7 +34,7 @@ Also included: a command palette (`Ctrl/⌘ K` or `/`), keyboard shortcuts (`?` 
 
 | | |
 | --- | --- |
-| ![JSON Formatter](docs/screenshots/json-formatter.png) | ![Focus Timer in dark mode](docs/screenshots/focus-timer-dark.png) |
+| ![JSON Formatter](docs/screenshots/json-formatter.png) | ![Focus Timer](docs/screenshots/focus-timer.png) |
 
 ## Tech stack
 
