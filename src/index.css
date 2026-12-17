@@ -1,0 +1,275 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Brand: primary rgb(90, 123, 192) = primary-500. 600+ are for hover and small text. */
+  --color-primary-50: #f3f6fb;
+  --color-primary-100: #e4eaf5;
+  --color-primary-200: #ccd7ec;
+  --color-primary-300: #a9bbdf;
+  --color-primary-400: #7f9acf;
+  --color-primary-500: #5a7bc0;
+  --color-primary-600: #4a68ab;
+  --color-primary-700: #3e568d;
+  --color-primary-800: #344874;
+  --color-primary-900: #2d3d5f;
+  --color-primary-950: #1e283f;
+
+  /* Solid primary buttons: hover/pressed shades (kept separate so text shades can change per theme). */
+  --color-primary-hover: #4a68ab;
+  --color-primary-active: #3e568d;
+
+  /* Flat surfaces: cards and panels sit on the page, no borders or shadows. */
+  --color-page: #ffffff;
+  --color-surface: #eaeef4;
+  --color-surface-hover: #dfe5ef;
+  --color-surface-strong: #c9d3e3;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Context-aware fill for inputs, secondary buttons, chips…: the surface color on
+ * the page, and the page color inside a `surface` card (like keys on a keypad).
+ */
+@theme inline {
+  --color-field: var(--field);
+  --color-field-hover: var(--field-hover);
+}
+
+:root {
+  --scrollbar-thumb: #c9d3e3;
+  --scrollbar-thumb-hover: #a7b5cc;
+  --field: #eaeef4;
+  --field-hover: #dfe5ef;
+  --field-in-surface: #ffffff;
+  --field-in-surface-hover: #f6f8fb;
+}
+
+@utility surface {
+  background-color: var(--color-surface);
+  --field: var(--field-in-surface);
+  --field-hover: var(--field-in-surface-hover);
+}
+
+/*
+ * Dark theme. Components use theme tokens (page, surface, field, zinc, primary…),
+ * so redefining the tokens here themes the whole app with no per-component overrides.
+ * Text shades are remapped so "dark text" utilities become light text.
+ */
+:root.dark {
+  --scrollbar-thumb: #36415a;
+  --scrollbar-thumb-hover: #4a5774;
+  color-scheme: dark;
+
+  --color-page: #0f1420;
+  --color-surface: #1a2130;
+  --color-surface-hover: #232c3e;
+  --color-surface-strong: #3a4559;
+
+  --field: #1a2130;
+  --field-hover: #232c3e;
+  --field-in-surface: #0f1420;
+  --field-in-surface-hover: #141a28;
+
+  --color-zinc-50: #141a28;
+  --color-zinc-100: #1a2130;
+  --color-zinc-200: #2a3345;
+  --color-zinc-300: #4f5869;
+  --color-zinc-400: #6f798c;
+  --color-zinc-500: #8b95a7;
+  --color-zinc-600: #a3adbe;
+  --color-zinc-700: #bdc5d3;
+  --color-zinc-800: #d4dae4;
+  --color-zinc-900: #e8ecf3;
+
+  --color-primary-100: #1f2a44;
+  --color-primary-200: #2b3a5e;
+  --color-primary-600: #8ea6db;
+  --color-primary-700: #a9bce6;
+  --color-primary-950: #dce4f5;
+  --color-primary-hover: #6886c8;
+  --color-primary-active: #4e6db0;
+
+  --color-emerald-50: #0f2a22;
+  --color-emerald-600: #34d399;
+  --color-emerald-700: #6ee7b7;
+  --color-emerald-950: #d1fae5;
+
+  --color-red-50: #2f1619;
+  --color-red-100: #3d1b20;
+  --color-red-300: #9b3a42;
+  --color-red-400: #e05a64;
+  --color-red-600: #f87171;
+  --color-red-700: #fca5a5;
+  --color-red-950: #fee2e2;
+
+  --color-amber-50: #2c2210;
+  --color-amber-100: #3d2f12;
+  --color-amber-600: #fbbf24;
+  --color-amber-700: #fcd34d;
+  --color-amber-950: #fef3c7;
+}
+
+/* Rendered Markdown (Markdown Preview). Uses theme tokens, so it follows light and dark mode. */
+@layer components {
+  .markdown-body {
+    @apply text-[15px] leading-7 text-zinc-800;
+    overflow-wrap: anywhere;
+  }
+  .markdown-body > :first-child {
+    margin-top: 0;
+  }
+  .markdown-body > :last-child {
+    margin-bottom: 0;
+  }
+  .markdown-body :is(h1, h2, h3, h4, h5, h6) {
+    @apply mt-7 mb-3 font-semibold tracking-tight text-zinc-900;
+  }
+  .markdown-body h1 {
+    @apply text-2xl;
+  }
+  .markdown-body h2 {
+    @apply text-xl;
+  }
+  .markdown-body h3 {
+    @apply text-lg;
+  }
+  .markdown-body :is(p, ul, ol, blockquote, pre, table) {
+    @apply my-4;
+  }
+  .markdown-body ul {
+    @apply list-disc pl-6;
+  }
+  .markdown-body ol {
+    @apply list-decimal pl-6;
+  }
+  .markdown-body li + li {
+    @apply mt-1;
+  }
+  .markdown-body li:has(> input[type='checkbox']) {
+    @apply list-none;
+  }
+  .markdown-body input[type='checkbox'] {
+    @apply mr-2 -ml-5 accent-primary-500;
+  }
+  .markdown-body a {
+    @apply text-primary-600 underline decoration-primary-500/40 underline-offset-2 hover:decoration-primary-500;
+  }
+  .markdown-body strong {
+    @apply font-semibold text-zinc-900;
+  }
+  .markdown-body blockquote {
+    @apply pl-4 text-zinc-600;
+    box-shadow: inset 3px 0 var(--color-surface-strong);
+  }
+  .markdown-body code {
+    @apply rounded bg-surface px-1.5 py-0.5 font-mono text-[0.85em] text-zinc-900;
+  }
+  .markdown-body pre {
+    @apply overflow-x-auto rounded-md bg-surface px-4 py-3 text-[13px] leading-6;
+  }
+  .markdown-body pre code {
+    @apply bg-transparent p-0 text-[1em];
+  }
+  .markdown-body table {
+    @apply block w-max max-w-full overflow-x-auto text-sm;
+    border-collapse: separate;
+    border-spacing: 2px;
+  }
+  .markdown-body :is(th, td) {
+    @apply bg-surface px-3 py-1.5 text-left;
+  }
+  .markdown-body th {
+    @apply bg-surface-hover font-semibold text-zinc-900;
+  }
+  .markdown-body hr {
+    @apply my-6 h-0.5 border-0 bg-surface-strong;
+  }
+  .markdown-body img {
+    @apply max-w-full rounded-md;
+  }
+}
+
+/* Thin, rounded scrollbars for scrollable elements inside the page (text
+   areas, lists, panels, dialogs). The page's own scrollbar is left as is. */
+body *::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+body *::-webkit-scrollbar-track,
+body *::-webkit-scrollbar-corner {
+  background: transparent;
+}
+body *::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 9999px;
+  background-color: var(--scrollbar-thumb);
+  background-clip: padding-box;
+}
+body *::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
+}
+body *::-webkit-scrollbar-button {
+  display: none;
+}
+/* Firefox has no ::-webkit-scrollbar; use the standard properties there. */
+@supports not selector(::-webkit-scrollbar) {
+  body * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-page font-sans text-zinc-900;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  ::selection {
+    @apply bg-primary-100 text-primary-950;
+  }
+
+  code,
+  kbd,
+  pre,
+  .font-mono {
+    font-feature-settings: 'calt' 0, 'liga' 0;
+  }
+
+  /* Hide number input spinners; fields provide their own affordances. */
+  input[type='number']::-webkit-outer-spin-button,
+  input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type='number'] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+
+  input[type='color'] {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  input[type='color']::-webkit-color-swatch-wrapper {
+    padding: 0;
+  }
+  input[type='color']::-webkit-color-swatch {
+    border: none;
+    border-radius: 4px;
+  }
+  input[type='color']::-moz-color-swatch {
+    border: none;
+    border-radius: 4px;
+  }
+}

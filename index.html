@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Dtools - everyday tools for developers. JSON formatter and diff, JWT decoder, regex tester, Markdown preview, cron generator, UUID, Base64, URL, color, hash and timestamp tools, all running locally in your browser."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <script>
+      // Apply the saved theme before first paint (mirrors src/lib/theme.ts). Light is the default.
+      (function () {
+        try {
+          var prefs = JSON.parse(localStorage.getItem('dtools:preferences') || '{}') || {};
+          var pref = prefs.theme;
+          var dark = pref === 'dark' || (pref === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (dark) {
+            document.documentElement.classList.add('dark');
+            document.documentElement.style.colorScheme = 'dark';
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0f1420');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <title>Dtools · Everyday tools for developers</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
