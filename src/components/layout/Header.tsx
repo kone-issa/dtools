@@ -3,6 +3,7 @@ import { hrefs, routeTitle } from '@/lib/routes';
 import type { Route } from '@/types';
 import { SearchBox } from '@/components/navigation/SearchBox';
 import { ThemeToggle } from '@/components/navigation/ThemeToggle';
+import { GitHubLink } from '@/components/navigation/GitHubLink';
 import { ActiveTimers } from '@/components/time/ActiveTimers';
 
 interface HeaderProps {
@@ -38,10 +39,9 @@ export function Header({ route, onOpenMenu }: HeaderProps) {
         </div>
 
         <span
-          className="hidden h-8 shrink-0 items-center gap-2 rounded-md bg-emerald-50 px-3 text-[13px] text-emerald-700 lg:inline-flex"
+          className="hidden h-8 shrink-0 items-center rounded-md bg-emerald-50 px-3 text-[13px] text-emerald-700 lg:inline-flex"
           title="Everything runs locally in your browser. Nothing is uploaded."
         >
-          <span className="size-2 shrink-0 rounded-full bg-emerald-500" aria-hidden="true" />
           <span>
             <span className="font-semibold">100% local</span>
             <span className="hidden 2xl:inline"> · nothing is uploaded</span>
@@ -52,7 +52,10 @@ export function Header({ route, onOpenMenu }: HeaderProps) {
           <SearchBox />
         </div>
         <ActiveTimers route={route} />
-        <ThemeToggle />
+        <div className="flex shrink-0 items-center">
+          <GitHubLink />
+          <ThemeToggle />
+        </div>
       </div>
     </header>
   );
